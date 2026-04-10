@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, #fdf6f9, #fceff3);
+  overflow: hidden;
+}
+
+/* Slides */
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.8s ease;
+}
+
+.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Text */
+h1 {
+  font-family: 'Playfair Display', serif;
+  color: #5c4b51;
+  margin-bottom: 10px;
+}
+
+p {
+  max-width: 600px;
+  color: #6d5c63;
+  line-height: 1.7;
+}
+
+/* Button */
+button {
+  margin-top: 25px;
+  padding: 10px 25px;
+  border: none;
+  background: #e8cfcf;
+  color: #5c4b51;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #d9bcbc;
+  transform: scale(1.05);
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: #f4a6b0;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh); opacity: 0;}
+  50% {opacity: 1;}
+  100% {transform: translateY(-10vh); opacity: 0;}
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: pink;
+  top: -10px;
+  animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Slides -->
+<div class="slide active">
+  <h1>Happy Birthday 🎂</h1>
+  <p>
+  YOU DON’T deserve an ordinary birthday text.<br><br>
+  You are special, so I made something special for you.  
+  A whole little website just to remind you how much you matter.  
+  I hope you like this.
+  </p>
+  <button onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <h1>To Someone Special 💫</h1>
+  <p>
+  Some people quietly become important without trying.  
+  You are one of them.  
+  Being around you — even from afar — feels comforting.
+  </p>
+  <button onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <h1>Little Things 🌸</h1>
+  <p>
+  It’s the small moments, random talks,  
+  and simple laughs that stay.  
+  And somehow, they always feel better with you.
+  </p>
+  <button onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <h1>Distance 🌍</h1>
+  <p>
+  Distance never really changes what matters.  
+  Because some people feel close  
+  no matter how far they are.
+  </p>
+  <button onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <h1>A Letter 💌</h1>
+  <p>
+  I just want you to know that you truly matter.  
+  In ways you might not even realize.  
+  Your presence brings comfort,  
+  your words bring calm. <br><br>
+
+  Even from afar, you hold a place that feels close.  
+  And no matter what,  
+  I’ll always be rooting for you quietly.
+  </p>
+  <button onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <h1>Happy Birthday 💖</h1>
+  <p>
+  May your day be soft, peaceful, and full of happiness. <br><br>
+  Always here. Always yours. <br><br>
+  <b>— Laiba</b>
+  </p>
+</div>
+
+<script>
+let current = 0;
+let slides = document.querySelectorAll(".slide");
+
+function nextSlide() {
+  slides[current].classList.remove("active");
+  current++;
+  if (current < slides.length) {
+    slides[current].classList.add("active");
+  }
+}
+
+/* Hearts generator */
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (10 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+/* Confetti */
+for (let i = 0; i < 40; i++) {
+  let conf = document.createElement("div");
+  conf.className = "confetti";
+  conf.style.left = Math.random() * 100 + "vw";
+  conf.style.animationDuration = (2 + Math.random() * 3) + "s";
+  document.body.appendChild(conf);
+}
+</script>
+
+</body>
+</html>
